@@ -15,5 +15,38 @@ in the [[Modules]] page or in the pages for the different modules
 # Feedback (Issues & Feature Requests)
 
 for reporting issues or suggesting ideas, please use the 
-[issue tracker](https://github.com/Kapitencraft/KapLib/issues/) and select the
-bug report preset.
+[issue tracker](https://github.com/Kapitencraft/KapLib/issues/)
+
+# Implementing
+
+in order to use there libraries, you need to add them via a gradle maven dependency
+
+## 1. Setup Repository
+
+build.gradle:
+```diff
+~ repositories {
++ mavenCentral()
+~ }
+```
+
+## 2. Define version gradle property
+
+gradle.properties:
+```diff
++ kap_lib_version = 1.31.1
+```
+you might also be required to update the `mc_version` property to be named 
+`minecraft_version` or rename the property in the snippet of section 3
+
+## 3. Implement Dependency
+```diff
+~ dependencies {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-<module_name>:v${kap_lib_version}-mc${minecraft_version}") {
++       version {
++           prefer "${kap_lib_version}"
++       }
++   }
+~ }
+```
+make sure to replace `<module_name>` with the module name id, or remove it all together to retrieve the aggregate
