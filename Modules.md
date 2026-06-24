@@ -1,0 +1,22 @@
+as referenced in the home page, this mod is made of 20 (24.06.2026) different modules:
+
+- attribute
+- bonus
+- camera
+- component
+- cooldown
+- core
+- datagen
+- enchantment
+- inventory_page
+- item
+- loot
+- mana
+- multiblock
+- overlay
+- publish
+- recipe
+- requirement
+- shader
+- spawn_table
+
