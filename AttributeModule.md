@@ -91,3 +91,5 @@ all added Attributes can be found in the
   - **Wisdom**
 
       increases experience dropped from blocks or entities 
+
+* Attributes are not implemented per-sey. developers can implement as they please
