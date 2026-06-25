@@ -1,7 +1,7 @@
 as referenced in the home page, this mod is made of 20 (24.06.2026) different modules:
 
 - [attribute](AttributeModule)
-- bonus
+- [bonus](bonus/BonusModule)
 - [camera](CameraModule)
 - [component](ComponentModule)
 - cooldown

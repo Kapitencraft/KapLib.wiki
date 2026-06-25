@@ -26,7 +26,7 @@ in order to use there libraries, you need to add them via a gradle maven depende
 build.gradle:
 ```diff
 ~ repositories {
-+ mavenCentral()
++   mavenCentral()
 ~ }
 ```
 
