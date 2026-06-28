@@ -19,7 +19,7 @@ for reporting issues or suggesting ideas, please use the
 
 # Implementing
 
-in order to use there libraries, you need to add them via a gradle maven dependency
+in order to use these libraries, you need to add them via a gradle maven dependency
 
 ## 1. Setup Repository
 

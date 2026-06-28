@@ -9,7 +9,7 @@ as referenced in the home page, this mod is made of 20 (24.06.2026) different mo
 - [datagen](DatagenModule)
 - [enchantment](EnchantmentModule)
 - [inventory_page](InventoryPageModule)
-- item
+- [item](ItemModule)
 - loot
 - mana
 - multiblock
