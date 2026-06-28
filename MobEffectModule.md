@@ -1,0 +1,1 @@
+this module adds the stun effect. it disallows jumping and walking. 
