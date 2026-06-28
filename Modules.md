@@ -10,7 +10,7 @@ as referenced in the home page, this mod is made of 20 (24.06.2026) different mo
 - [enchantment](EnchantmentModule)
 - [inventory_page](InventoryPageModule)
 - [item](ItemModule)
-- loot
+- [loot](LootModule)
 - mana
 - multiblock
 - overlay
