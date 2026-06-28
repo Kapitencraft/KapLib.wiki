@@ -40,7 +40,8 @@ depending on
 2. category (curse, ultimate)
 3. specific enchantment
 
-of the enchantment to colourise. you get to the enchantment color configurator with
+of the enchantment to colourise. <br>
+you get to the enchantment color configurator with
 `/cec`:
 
 ![cec.png](assets/cec_screenshot.png)
@@ -54,5 +55,5 @@ enchantment descriptions can be added as translation keys using the title
 translation with `.desc` appended. for multi-line descriptions append an index 
 starting with 1 to all appended tooltip lines. 
 
-wind charge example:
+wind charge example: <br>
 ![enchantment_description.png](assets/enchantment_description.png)
