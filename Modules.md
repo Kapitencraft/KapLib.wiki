@@ -11,9 +11,10 @@ as referenced in the home page, this mod is made of 20 (24.06.2026) different mo
 - [inventory_page](InventoryPageModule)
 - [item](ItemModule)
 - [loot](LootModule)
-- mana
-- multiblock
+- [mana](ManaModule)
+- mob_effect
 - overlay
+- particle
 - publish
 - recipe
 - requirement
