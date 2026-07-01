@@ -14,7 +14,7 @@ as referenced in the home page, this mod is made of 20 (24.06.2026) different mo
 - [mana](ManaModule)
 - [mob_effect](MobEffectModule)
 - [overlay](OverlayModule)
-- particle
+- [particle](ParticleModule)
 - publish
 - recipe
 - requirement
