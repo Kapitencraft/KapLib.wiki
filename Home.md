@@ -15,7 +15,7 @@ in the [[Modules]] page or in the pages for the different modules
 # Feedback (Issues & Feature Requests)
 
 for reporting issues or suggesting ideas, please use the 
-[issue tracker](https://github.com/Kapitencraft/KapLib/issues/)
+[issue tracker](https://github.com/Kapitencraft/KapLib/issues/) or join the [discord server](https://discord.gg/stBqVrkZMd)
 
 # Implementing
 
