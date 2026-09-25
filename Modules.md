@@ -16,7 +16,7 @@ as referenced in the home page, this mod is made of 20 (24.06.2026) different mo
 - [overlay](OverlayModule)
 - [particle](ParticleModule)
 - [publish](PublishModule)
-- recipe
+- [recipe](RecipeModule)
 - requirement
 - shader
 - spawn_table

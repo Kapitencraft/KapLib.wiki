@@ -34,7 +34,7 @@ build.gradle:
 
 gradle.properties:
 ```diff
-+ kap_lib_version = 1.31.1
++ kap_lib_version = 1.33.0
 ```
 you might also be required to update the `mc_version` property to be named 
 `minecraft_version` or rename the property in the snippet of section 3
