@@ -1,4 +1,5 @@
-as referenced in the home page, this mod is made of 20 (24.06.2026) different modules:
+as referenced in the home page, this mod consists of a variety of 
+modules each providing tools to different sections of the game:
 
 - [attribute](AttributeModule.md)
 - [bonus](BonusModule.md)
@@ -20,4 +21,4 @@ as referenced in the home page, this mod is made of 20 (24.06.2026) different mo
 - [requirement](RequirementModule.md)
 - [shader](ShaderModule.md)
 - [spawn_table](SpawnTableModule.md)
-
+- [two_handed](TwoHandedModule.md) (1.33.0+)
