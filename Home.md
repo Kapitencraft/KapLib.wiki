@@ -36,13 +36,13 @@ gradle.properties:
 ```diff
 + kap_lib_version = 1.33.0
 ```
-you might also be required to update the `mc_version` property to be named 
-`minecraft_version` or rename the property in the snippet of section 3
+you might also be required to update the `minecraft_version` property to be named 
+`mc_version` or rename the property in the snippet of section 3
 
 ## 3. Implement Dependency
 ```diff
 ~ dependencies {
-+   jarJar(implementation "io.github.kapitencraft:kap_lib-<module_name>:v${kap_lib_version}-mc${minecraft_version}") {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-<module_name>:v${kap_lib_version}-mc${mc_version}") {
 +       version {
 +           prefer "${kap_lib_version}"
 +       }
