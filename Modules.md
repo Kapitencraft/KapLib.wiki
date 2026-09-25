@@ -18,6 +18,6 @@ as referenced in the home page, this mod is made of 20 (24.06.2026) different mo
 - [publish](PublishModule.md)
 - [recipe](RecipeModule.md)
 - [requirement](RequirementModule.md)
-- shader
+- [shader](ShaderModule.md)
 - spawn_table
 
