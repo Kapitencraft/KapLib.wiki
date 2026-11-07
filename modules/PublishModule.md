@@ -1,5 +1,24 @@
-the publish module is used to automate the publishing process to modrinth and 
+## Overview
+
+the Publish module is used to automate the publishing process to modrinth and 
 eventually curseforge too, once they get around to making an actual working API.
+
+## Installation
+
+Follow the installation instructions on the [Home](Home.md) page and add the following in part 3:
+```diff
+~ dependencies {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-publish:v${kap_lib_version}-mc${mc_version}") {
++       version {
++           prefer "${kap_lib_version}"
++       }
++   }
+~ }
+```
+
+## Dependencies
+
+the Publish module has no dependencies.
 
 ## Setup
 

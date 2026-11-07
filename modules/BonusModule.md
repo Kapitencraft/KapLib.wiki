@@ -1,4 +1,21 @@
+## Overview
+
 the bonus module adds item- or set-bound enhancements. 
+
+## Installation
+```diff
+~ dependencies {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-bonus:v${kap_lib_version}-mc${mc_version}") {
++       version {
++           prefer "${kap_lib_version}"
++       }
++   }
+~ }
+```
+
+## Dependencies
+
+The Bonus module uses the `Core` module as its only dependency
 
 ## Creating Bonuses
 

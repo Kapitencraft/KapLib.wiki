@@ -1,6 +1,25 @@
+## Overview
+
 the Attribute Module aims at adding shared attributes 
 (something like vanilla armor, speed) and adds some functionality to
 the attribute system itself
+
+## Installation
+
+Follow the installation instructions on the [Home](Home.md) page and add the following in part 3:
+```diff
+~ dependencies {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-attribute:v${kap_lib_version}-mc${mc_version}") {
++       version {
++           prefer "${kap_lib_version}"
++       }
++   }
+~ }
+```
+
+## Dependencies
+
+the Attribute module uses the **Core** module as its only dependency
 
 ## Added Functionality
 
@@ -67,7 +86,7 @@ all added Attributes can be found in the
 
       increases velocity of shot projectiles
 
-- Mining
+- Mining (removed in 1.33.0)
   - **Pristine**
 
       increases quality of gemstones.*
@@ -92,4 +111,8 @@ all added Attributes can be found in the
 
       increases experience dropped from blocks or entities 
 
-* Attributes are not implemented per-sey. developers can implement as they please
+*Attributes are not implemented per-sey. developers can implement as they please
+
+> [!NOTE]
+> the attributes aren't attached to any entity per-say. If you wish to use them, you need to first attach 
+> each attribute to the desired entity with the `EntityAttributeModificationEvent`

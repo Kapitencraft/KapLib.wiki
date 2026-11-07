@@ -1,4 +1,23 @@
+## Overview
+
 core module. provides basic functionality, like helpers and basic java API.
+
+## Installation
+
+Follow the installation instructions on the [Home](Home.md) page and add the following in part 3:
+```diff
+~ dependencies {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-core:v${kap_lib_version}-mc${mc_version}") {
++       version {
++           prefer "${kap_lib_version}"
++       }
++   }
+~ }
+```
+
+## Dependencies
+
+the Core module has no dependencies.
 
 ## Helpers
 

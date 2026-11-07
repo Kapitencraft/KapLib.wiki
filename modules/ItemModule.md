@@ -1,4 +1,23 @@
+## Overview
+
 the item module adds a few functions related to items.
+
+## Installation
+
+Follow the installation instructions on the [Home](Home.md) page and add the following in part 3:
+```diff
+~ dependencies {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-item:v${kap_lib_version}-mc${mc_version}") {
++       version {
++           prefer "${kap_lib_version}"
++       }
++   }
+~ }
+```
+
+## Dependencies
+
+the Item module uses the **Core** module as its only dependency
 
 #### Armor
 provides an extended ArmorItem and all features to add custom armor models, as

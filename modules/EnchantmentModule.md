@@ -1,5 +1,24 @@
+## Overview
+
 the enchantment module implements besides a few custom effects also some
 other systems.
+
+## Installation
+
+Follow the installation instructions on the [Home](Home.md) page and add the following in part 3:
+```diff
+~ dependencies {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-enchantment:v${kap_lib_version}-mc${mc_version}") {
++       version {
++           prefer "${kap_lib_version}"
++       }
++   }
+~ }
+```
+
+## Dependencies
+
+the Enchantment module uses the **Core** module as its only dependency
 
 ## the custom Enchantment Effects
 

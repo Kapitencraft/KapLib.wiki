@@ -1,5 +1,25 @@
-this module extends components (Vanilla's system to format chat) by giving mod devs
+## Overview
+
+this module extends Components (Vanilla's system to format chat) by giving mod devs
 the possibility of adding custom component types and providing some by itself
+
+## Installation
+
+Follow the installation instructions on the [Home](Home.md) page and add the following in part 3:
+```diff
+~ dependencies {
++   jarJar(implementation "io.github.kapitencraft:kap_lib-component:v${kap_lib_version}-mc${mc_version}") {
++       version {
++           prefer "${kap_lib_version}"
++       }
++   }
+~ }
+```
+
+## Dependencies
+
+the Component module uses the **Shader** module to allow for rainbow text 
+and the **Core** module as a dependency
 
 ## Adding custom Component Types
 
