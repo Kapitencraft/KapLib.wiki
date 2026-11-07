@@ -1,4 +1,4 @@
-as referenced in the home page, this mod consists of a variety of 
+as referenced in the home page, this mod consists of a variety of
 modules each providing tools to different sections of the game:
 
 | Module                                   | Versions | Purpose                                                 |
