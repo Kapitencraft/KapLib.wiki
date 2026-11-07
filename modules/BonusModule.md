@@ -17,59 +17,135 @@ the bonus module adds item- or set-bound enhancements.
 
 The Bonus module uses the `Core` module as its only dependency
 
-## Creating Bonuses
+## Concepts
 
-Bonuses are a data-driven registry. they are stored in the data folder under `bonuses`
+The module allows for the creation of custom bonuses similar to enchantments. These can be bound to a specific item, an set of equipment or some other thing attached to either an entity or item.
+Bonuses themselves are stored in JSON, while their effects and functionality are stored in a Registry.
+You can also register custom providers to retrieve bonuses from other sources using the dedicated event.
 
-the format for single item bonuses is the following:
-```json
-{
-  "bonus": {
-    "type": "the type of bonus to be used",
-    <more info for the bonus>
-  },
-  "hidden": "whether the codec should be visible on all attached items",
-  "item": "the location of the item this bonus is applied to"
+## Common Tasks
+
+### Creating a Custom Bonus Effect
+```java
+class HealBonusEffect implements BonusEffect {
+    //this serializer has to be registered to the BonusRegistries.EFFECT_SERIALIZERS registry
+    private static final RegistrySerializer<HealBonusEffect> SERIALIZER = RegistrySerializer.unit(new HealBonusEffect());
+    
+    @Override
+    public void onEntityKilled(LivingEntity killed, LivingEntity holder, DamageSource source) {
+        holder.heal(5);
+    }
+    
+    @Override
+    public RegistrySerializer<HealBonusEffect> getSerializer() {
+        return SERIALIZER;
+    }
 }
 ```
 
-the format for set bonuses is:
+### Creating a Custom item bonus
 ```json
 {
   "bonus": {
-    "type": "the type of bonus to be used",
-    <more info for the bonus>
+    "type": "my_mod:heal"
+  },
+  "hidden": false,
+  "item": "my_mod:heal_sword"
+}
+```
+
+### Creating a custom set bonus
+```json
+{
+  "bonus": {
+    "type": "my_mod:heal"
   },
   "equipment_slots": [
-    <list of all slots to be used>
+    "feet",
+    "chest",
+    "legs",
+    "head"
   ],
-  "hidden": "whether the codec should be visible on all attached items",
-  "wearable_slots": [
-    <list of all wearable slots to be included>
-  ]
+  "hidden": false
 }
 ```
+
+you also need to provide an item tag for each slot in the list like
+`my_mod:set/heal_set_bonus/feet`
+
+### Data-Generation
+```java
+class ModBonusProvider extends BonusProvider {
+    @Override
+    public void register() {
+        //register an item bonus for the heal-sword
+        createItemBonus(ModItems.HEAL_SWORD, "heal")
+                .setBonus(new HealBonusEffect());
+        //register a set bonus for the heal-armor-set
+        createSetBonus("heal_set_bonus")
+                //add item to the head set-element
+                .slot(EquipmentSlot.HEAD, b -> b.addItem(ModItems.HEAL_HELMET))
+                //add tag to the chest set-element
+                .slot(EquipmentSlot.CHEST, b -> b.addTag(ModTags.Items.CHESTPLATES_THAT_HEAL))
+                .slot(EquipmentSlot.LEGS, b -> b.addItem(ModItems.HEAL_LEGGINGS))
+                .slot(EquipmentSlot.FEET, b -> b.addItem(ModItems.HEAL_BOOTS));
+    }
+}
+```
+
 note that wearable slots are only available if the 
 [Inventory Page](InventoryPageModule) module is also installed
 
-to generate bonuses via datagen, use the `BonusProvider` and 
-`WearableBonusProvider` classes respectively
+### Registering Custom Bonus Providers
+create the bonus element:
+```java
+class HealBonusElement implements AbstractBonusElement {
+    public static final HealBonusElement INSTANCE = new HealBonusElement();
+    public static final ResourceLocation ID = MyMod.res("heal_bonus");
+    
+    @Override
+    public boolean isHidden() {
+        return false;
+    }
+    
+    @Override
+    public BonusEffect getBonus() {
+        return new HealBonusEffect();
+    }
+    
+    @Override
+    public ResourceLocation getId() {
+        return ID;
+    }
+    
+    @Override
+    public MutableComponent getTitle() {
+        //don't forget to add a translation key into your translation file
+        return Component.translatable("bonus.category.mymod.special");
+    }
+    
+    @Override
+    public String getNameId() {
+        return "heal_bonus";
+    }
+}
+```
+```java
+@EventBusSubscriber
+class EventListener {
+    //custom item bonus provider
+    @SubscribeEvent
+    public static void registerItemBonusProviders(RegisterBonusProvidersEvent.ItemBound event) {
+        event.register(MyMod.res("golden_apple_heal_bonus"), stack -> stack.is(Items.GOLDEN_APPLE) && 
+                //also checking count here because a simple item stack can be done with a normal item element
+                stack.getCount() > 20 ? HealBonusElement.INSTANCE : null);
+    }
+    
+    //custom entity bonus provider
+    @SubscribeEvent
+    public static void registerEntityBonusProviders(RegisterBonusProviersEvent.EntityBound event) {
+        event.register(MyMod.res("iron_golem_heal_bonus"), living -> living.getEntityType().is(EntityTypes.IRON_GOLEM) ? HealBonusElement.INSTANCE : null);
+    }
+}
+```
 
-## Registering custom bonus types
-
-if you wish to enhance with more than just AttributeModifiers or MobEffects, you
-have to create a custom Bonus Type. to do so, create a class implementing the
-`Bonus` interface and override any of the methods. reference their java docs for 
-more info on what they do
-
-## Registering custom bonus providers
-
-aside from static bonuses some developers might want to add dynamic bonuses that 
-can change independently of the data provider. these bonuses can be registered 
-using the `RegisterBonusProvidersEvent` and its subclasses `ItemBound` and 
-`EntityBound`. as the name suggests the subclasses are differentiated ways of
-adding providers, one for items and another for the owning entity directly
-
-## Requirements
-
-the bonus module is compatible with the requirement module. 
