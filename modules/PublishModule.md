@@ -34,6 +34,8 @@ tasks.register('autoPublish', JavaExec) {
 
     classpath = sourceSets.main.runtimeClasspath
 
+    //used to authorize the publishing automation against the API systems. follow the instructions from the respective API documentation on how to set it up.
+    //the set values here must match the defined values in the publish configuration
     systemProperty('modrinthAuth', getProperty('modrinthAuth'))
     systemProperty('curseforgeAuth', getProperty('curseforgeAuth'))
 }
@@ -42,13 +44,13 @@ tasks.register('autoPublish', JavaExec) {
 #### Authentication Properties
 
 furthermore you need to define the gradle properties in your **local** 
-gradle.properties file (make sure it isn't published to github or other versioning
-services as it contains data to publish versions to modrinth or curseforge in your 
-name!). you can find the local file under `<USER_DIR>/.gradle/gradle.properties`. 
+`gradle.properties` file (make sure it isn't published to github or other versioning
+services as it contains authentification data allowing users to publish versions under your name!). 
+you can find the local file under `<USER_DIR>/.gradle/gradle.properties`. 
 
 #### Configuration
 
-apart from the gradle setup you also require to provide a configuration under
+apart from the gradle setup you are also required to provide a configuration under
 `src/main/resources/publish_config.json`. it is stored within the resources folder
 to allow for gradle file expansion by extending the processResources configuration:
 ```diff
@@ -94,29 +96,33 @@ for what goes into the configuration, consider following example:
 the `modrinth_id` and `curseforge_id` tags refer to the internal ID of the projects
 of the matching publication site. 
 
+> [!NOTE]
+> curseforge requires the internal tag to be the numeric version ID specifically, 
+> using the slug may fail with a cryptic HTML-style error
+
 the author information (an alias and the email) are necessary to validate requests 
-made to the publication services. you can leave the example values as I did create 
-this workflow, although it is recommended to use your own.
+made to the publication services. you can leave the example values - as I did create 
+this workflow - although it is recommended to use your own.
 
-the mod inforation tells the system the properties the version to be published should 
-have. those include the id of the mod, (its mod id) the human-readable name, the
-**mod** version and te artifact version (the file extension on the .jar file, 
-should match the `version = "v${mod_version}-mc${mc_version}"` in your build.gradle)
+the mod information tells the system the mod version properties. those include the id 
+of the mod, (its mod id) the human-readable name, the **mod** version and the artifact 
+version (the file extension on the .jar file, should match the `version = "v${mod_version}-mc${mc_version}"` 
+in your build.gradle).
 
-furthermore the used minecraft and loader (neoforge) versions are required in their
+furthermore the used minecraft- and loader (neoforge) versions are required in their
 respective json tags.
 
 the `with_sources` tag defines whether source files (used for jDocs and comments)
 should be included in the upload.
 
-the `changelog` tag provides information about the format & format style of the 
-changelog to publish. the `format` tags defines the text format to use (one of 
-`html`, `md` or `plain`), while the `style` tag defines the style to use (one of
-`list` or `none`) the `list` style will rearrange the order of elements in the log, 
+The `changelog` tag provides information about the format & format-style of the 
+changelog to publish. The `format` tags defines the text format to use (one of 
+`html`, `markdown` or `text`), while the `style` tag defines the style to use (one of
+`list` or `none`). The `list` style will rearrange the order of elements in the log, 
 in order to sort the content by categories defines in the `categories` file.
 
 in order to define dependencies for your mod, you can add entries under the 
-`dependencies` list tag like so:
+`dependencies` list-tag like so:
 ```json
     {
       "version_name": "v${kap_lib_version}-mc${minecraft_version}",
@@ -125,7 +131,7 @@ in order to define dependencies for your mod, you can add entries under the
     }
 
 ```
-each dependency must declare the version name, the slug of the project on
+each dependency must declare the version name, the Id of the project on
 modrinth (and curseforge if specified) as well as the dependency type, one of:
 ```
 required: the dependency is required for the mod to load properly
@@ -150,6 +156,25 @@ circumstances that should always be `build/libs`, which is the fallback if no va
 is specified, `changelog` is the path to the changelog file that defines where the 
 text content for the changelog is located and `categories` is the location of 
 categories used within the `list` changelog style.
+
+Lastly a discord webhook can be used to notify a discord server of the upload, including changelog, version info and download links.
+To configure the webhook, add the following to the publish config:
+
+```json
+{
+  "dcWebhook": {
+    "curseforgeEmoji": "<:curseforge:1575264824542371961>",
+    "modrinthEmoji": "<:modrinth:1575264773631639644>",
+    "color": 5300,
+    "pingRoleId": "1459138067683344447"
+  }
+}
+```
+
+where `curseforgeEmoji` is the fully qualified emoji-id (`<:{name}:{id}>`) of the emoji used to mark curseforge uploads 
+and the `modrinthEmoji` is the fully qualified emoji-id of the emoji used to mark modrinth uploads. the `color` field 
+defines the color for the embedding, which can be used to differentiate between different mods being send to the same server.
+The `pingRoleId` field defines the numeric Id of a discord server role which should be pinged upon upload.
 
 #### Executing
 
