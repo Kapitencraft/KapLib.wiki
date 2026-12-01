@@ -1,7 +1,7 @@
 ## Overview
 
 the Publish module is used to automate the publishing process to modrinth and 
-eventually curseforge too, once they get around to making an actual working API.
+curseforge with optionally sending a notification to a discord webhook. 
 
 ## Installation
 
@@ -31,21 +31,21 @@ tasks.register('autoPublish', JavaExec) {
     mainClass = 'net.kapitencraft.kap_lib.publish.AutoPublisher'
     group = 'publishing'
 
-
     classpath = sourceSets.main.runtimeClasspath
 
     //used to authorize the publishing automation against the API systems. follow the instructions from the respective API documentation on how to set it up.
     //the set values here must match the defined values in the publish configuration
     systemProperty('modrinthAuth', getProperty('modrinthAuth'))
     systemProperty('curseforgeAuth', getProperty('curseforgeAuth'))
+    
+    //optional: defines the webhook copied from discord
+    systemProperty('dcWebhook', getProperty('dcWebhook'))
 }
 ```
 
 #### Authentication Properties
 
-furthermore you need to define the gradle properties in your **local** 
-`gradle.properties` file (make sure it isn't published to github or other versioning
-services as it contains authentification data allowing users to publish versions under your name!). 
+furthermore you need to define the gradle properties described above in your **local** `gradle.properties` file (make sure it isn't published to github or other versioning services as it contains authentification data allowing users to publish versions under your name!). 
 you can find the local file under `<USER_DIR>/.gradle/gradle.properties`. 
 
 #### Configuration
@@ -68,7 +68,7 @@ tasks.named('processResources', ProcessResources).configure {
 }
 ```
 
-for what goes into the configuration, consider following example:
+As to what is placed into the configuration, consider following example:
 ```json
 {
   "modrinthId": "IrKTRsiH",
@@ -96,7 +96,7 @@ for what goes into the configuration, consider following example:
 the `modrinth_id` and `curseforge_id` tags refer to the internal ID of the projects
 of the matching publication site. 
 
-> [!NOTE]
+> [!WARNING]
 > curseforge requires the internal tag to be the numeric version ID specifically, 
 > using the slug may fail with a cryptic HTML-style error
 
