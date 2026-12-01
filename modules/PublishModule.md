@@ -72,7 +72,7 @@ for what goes into the configuration, consider following example:
 ```json
 {
   "modrinth_id": "IrKTRsiH",
-  "curseforge_id": "kaplib",
+  "curseforge_id": "1068347",
   "author": {
     "name": "Kapitencraft",
     "email": "kapitencraft@gmail.com"
@@ -87,7 +87,7 @@ for what goes into the configuration, consider following example:
   "loader_version": "${neo_version}",
   "with_sources": true,
   "changelog": {
-    "format": "md",
+    "format": "markdown",
     "style": "none"
   }
 }
