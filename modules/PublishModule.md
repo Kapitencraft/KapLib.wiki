@@ -71,8 +71,8 @@ tasks.named('processResources', ProcessResources).configure {
 for what goes into the configuration, consider following example:
 ```json
 {
-  "modrinth_id": "IrKTRsiH",
-  "curseforge_id": "1068347",
+  "modrinthId": "IrKTRsiH",
+  "curseforgeId": "1068347",
   "author": {
     "name": "Kapitencraft",
     "email": "kapitencraft@gmail.com"
