@@ -32,8 +32,16 @@ serialize the component contents to json and a string as the name.
 
 glyph effects are custom effects that are applied to each character of text to be 
 rendered individually. <br>
+these effects include:
+- **Shake Effect**: offset glyphs in x direction
+- **Wave Effect**: offset glyphs in y direction
+- **Rainbow Effect**: change color to animated rainbow
+- **Glitch Effect**: obfuscate random glyphs
+
 adding custom effects can be done via the `RegisterGlyphEffectsEvent` and its 
-`#register` method
+`#register` method. Different effects can also be combined to customize text even further:
+
+![glyph_effects.gif](assets/glyph_effects.gif)
 
 ## Player Head Component
 
