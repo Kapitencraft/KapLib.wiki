@@ -58,20 +58,32 @@ class HealBonusEffect implements BonusEffect {
 ```json
 {
   "bonus": {
-    "type": "my_mod:heal"
+    "type": "kap_lib:attribute_modifiers",
+    "entries": {
+      "minecraft:generic.attack_damage": [
+        {
+          "amount": 3.0,
+          "id": "test:midas_touch",
+          "operation": "add_value"
+        }
+      ]
+    }
   },
   "equipment_slots": [
+    "mainhand",
     "feet",
-    "chest",
     "legs",
+    "chest",
     "head"
-  ],
-  "hidden": false
+  ]
 }
 ```
 
 you also need to provide an item tag for each slot in the list like
 `my_mod:set/heal_set_bonus/feet`
+
+The resulting Set Bonus will then show (unless the `hidden` of the bonus is set to true) on any item usable for this bonus like this:
+![bonus_example](assets/bonus_example.png)
 
 ### Data-Generation
 ```java

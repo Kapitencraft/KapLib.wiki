@@ -44,10 +44,10 @@ you can find the local file under `<USER_DIR>/.gradle/gradle.properties`.
 
 #### Configuration
 
-##### Adding gradle Extension
-apart from the gradle setup you are also required to provide a configuration under
+##### Adding Gradle Extension
+apart from the Gradle setup you are also required to provide a configuration under
 `src/main/resources/publish_config.json`. it is stored within the resources folder
-to allow for gradle file expansion by extending the processResources configuration:
+to allow for Gradle file expansion by extending the processResources configuration:
 ```diff
 tasks.named('processResources', ProcessResources).configure {
 +   var publishProperties = [
