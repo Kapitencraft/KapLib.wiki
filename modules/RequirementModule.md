@@ -34,13 +34,20 @@ RequirementManager.instance.meetsRequirements(RequirementType.ITEM, Items.NETHER
 
 ### Requirement File
 
-requirements are put as a list of different conditions per item in a unified file for each requirement type
+requirements are put as a list of different conditions per object in a unified file for each requirement type:
 ```json
 {
-  "minecraft:diamond_sword": [{
-    "type": "stat",
-    "stat": "minecraft.mined:minecraft.diamond_ore",
-    "minCount": 5
-  }]
+  "minecraft:diamond_sword": [
+    {
+      "type": "kap_lib:dimension",
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    }
+  ]
 }
 ```
+
+item requirements, such as the one defined above, will also show in the tooltip of the affected items:
+
+![requirement_example](assets/requirement_example.png)
