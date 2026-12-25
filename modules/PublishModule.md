@@ -212,6 +212,8 @@ For more information about the possibilities of API-based discord messages, visi
 
 The above example results in a publication such as the following:
 
+![webhook_example](assets/webhook_example.png)
+
 #### Executing
 finally, after making all these configurations the only thing left is to refresh 
 Gradle and execute the gradle task configured in the first step. either via the
